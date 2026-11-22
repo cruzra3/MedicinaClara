@@ -166,3 +166,62 @@ paso 5.
   cinco pasos en `03-PROJECT.md`.
 - Se separaron los bloques de progreso con líneas de 50 guiones y se
   registró en `03-PROJECT.md` cómo documentar los cambios futuros.
+
+--------------------------------------------------
+
+## Paso 5 de 5 — Ficha de medicamento en español sencillo
+
+Completado. Pruebas manuales aprobadas según confirmación del usuario.
+
+### Plan de trabajo
+
+1. Descargar el XML de la ficha seleccionada mediante la API de DailyMed.
+2. Identificar las secciones de usos, precauciones, contraindicaciones y
+   advertencias. Mostrar el texto oficial con una guía en español.
+3. Añadir un glosario local y preguntas para el farmacéutico. Conservar el
+   acceso al documento oficial.
+
+### Plan de pruebas
+
+- Probar secciones de venta libre y con receta, incluidas subsecciones.
+- Comprobar qué muestra la ficha si faltan secciones o falla DailyMed.
+- Verificar que al cambiar de ficha se muestre la información correspondiente.
+- Consultar en vivo una etiqueta de DailyMed y revisar una ficha en el navegador.
+
+### Implementación y resultados
+
+- Al pulsar una ficha, MedicinaClara descarga su XML y muestra una guía
+  con usos, situaciones en las que debe evitarse, advertencias y
+  precauciones. Los encabezados, el glosario y las preguntas para el
+  farmacéutico están en español. Los apartados oficiales conservan su
+  idioma original.
+- Se añadieron avisos para apartados ausentes y un botón para reintentar
+  si DailyMed no responde.
+- La prueba automatizada verificó la extracción de apartados y
+  subsecciones, el glosario, los avisos y el reintento.
+- La consulta en vivo extrajo secciones de dos fichas, una con receta
+  y otra de venta libre.
+
+### Ajuste — Traducción de los apartados oficiales
+
+- La app traduce al español los títulos y párrafos mediante la API de
+  OpenAI antes de mostrarlos. El original sigue disponible mediante una
+  casilla y el enlace a DailyMed.
+- La prueba simulada verificó la traducción, la lectura del original y
+  el reintento tras un fallo. Se evaluaron Google Cloud Translation
+  y Argos Translate como alternativas. La verificación automatizada de
+  OpenAI usó una respuesta simulada. Para traducir en vivo se requiere
+  configurar `OPENAI_API_KEY`.
+
+### Presentación de la guía
+
+- Pulsar el título ahora muestra la guía dentro de MedicinaClara. El
+  documento oficial se abre con **Ver documento original en DailyMed**.
+- Al seleccionar una ficha, la página se desplaza al encabezado
+  **Guía de la ficha** y coloca el foco allí.
+- La guía y sus controles aparecen debajo de la última ficha de la página,
+  también cuando hay menos de 25 resultados. Seleccionar un título desplaza
+  la vista hacia abajo hasta la guía correspondiente.
+- El botón **Consultar fichas en DailyMed** se movió justo encima de
+  **Haz clic en la ficha que te interesa**.
+- Se añadió un fondo azul claro al botón **Consultar fichas en DailyMed**.

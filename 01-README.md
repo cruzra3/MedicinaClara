@@ -5,8 +5,39 @@ y Streamlit. Es una guía práctica de aprendizaje, no un estándar oficial de O
 `MedicinaClara` es el proyecto de ejemplo. Permite crear una cuenta,
 iniciar sesión y buscar medicamentos mediante la API pública de DailyMed.
 Los resultados se muestran en páginas de hasta 25 fichas. Pulsa el título
-de una ficha para abrirla en DailyMed. El avance y las pruebas se registran
-en [05-PROGRESS.md](05-PROGRESS.md).
+para ir a **Guía de la ficha**, debajo del último resultado de la página.
+Allí puedes leer los usos, las precauciones, las contraindicaciones y las
+advertencias, y consultar el glosario y las preguntas para el farmacéutico.
+Usa **Ver documento original en DailyMed** para abrir la ficha oficial.
+El avance y las pruebas se registran en [05-PROGRESS.md](05-PROGRESS.md).
+
+### Traducción de las fichas
+
+MedicinaClara usa la API de OpenAI para traducir al español los apartados de
+DailyMed. Configura `OPENAI_API_KEY` en la terminal desde la que inicies Streamlit.
+En Bash o Zsh, desde la carpeta `MedicinaClara`, puedes pegar la clave
+tras el segundo comando. La terminal no mostrará los caracteres al pegarlos.
+
+```bash
+source .venv/bin/activate
+read -rs OPENAI_API_KEY
+export OPENAI_API_KEY
+python -m streamlit run app.py
+```
+En la terminal de Codex, dentro de la carpeta MedicinaClara, ejecuta estos comandos uno por uno y presiona Enter después de cada uno.
+1. source .venv/bin/activate
+   Activa la caja de herramientas de MedicinaClara. Así, Python usa el Streamlit que instalaste para este proyecto.
+2. read -rs OPENAI_API_KEY
+   La terminal se queda esperando tu clave de la API de OpenAI. Pégala en la terminal y presiona Enter. No verás letras ni asteriscos mientras la pegas. Es normal. Guarda esa clave como guardarías una contraseña.
+3. export OPENAI_API_KEY
+   Deja la clave disponible para que MedicinaClara pueda pedirle a OpenAI que traduzca las fichas. La clave queda disponible en esa terminal hasta que la cierres.
+4. python -m streamlit run app.py
+   Enciende MedicinaClara. Abre en tu navegador la dirección que aparece junto a Local URL.
+
+
+La API recibe los apartados públicos de la ficha, y la clave se usa en el
+servidor. La app permite consultar el original aunque la traducción no esté
+disponible. [Documentación de la API de OpenAI](https://platform.openai.com/docs/quickstart)
 
 ## 1. Preparar el proyecto
 
