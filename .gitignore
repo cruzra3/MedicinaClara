@@ -11,5 +11,8 @@ __pycache__/
 !.env.example
 .streamlit/secrets.toml
 
+# Base de datos local y sus archivos temporales
+/medicinaclara.sqlite3*
+
 # Archivos de macOS
 .DS_Store
