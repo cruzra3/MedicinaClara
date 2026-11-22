@@ -46,10 +46,22 @@ def _derive_password_hash(password, salt):
     return hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 600_000)
 
 
-def create_profile(username, display_name, password, database_path=DATABASE_PATH):
+def _encode_password(password):
     # Guardamos el valor aleatorio y el hash para poder comprobar la contraseña después.
     salt = secrets.token_bytes(16)
-    password_hash = f"{salt.hex()}:{_derive_password_hash(password, salt).hex()}"
+    return f"{salt.hex()}:{_derive_password_hash(password, salt).hex()}"
+
+
+def _password_matches(password, stored_hash):
+    # Repetimos el cálculo con el valor aleatorio guardado y comparamos el resultado.
+    salt, expected_hash = stored_hash.split(":")
+    submitted_hash = _derive_password_hash(password, bytes.fromhex(salt))
+    return hmac.compare_digest(submitted_hash, bytes.fromhex(expected_hash))
+
+
+def create_profile(username, display_name, password, database_path=DATABASE_PATH):
+    # Guardamos la cuenta con el hash de la contraseña.
+    password_hash = _encode_password(password)
     with closing(sqlite3.connect(database_path)) as connection, connection:
         result = connection.execute(
             """
@@ -70,11 +82,8 @@ def authenticate(username, password, database_path=DATABASE_PATH):
         ).fetchone()
 
     # Comparamos el hash calculado con el guardado y devolvemos el identificador si coincide.
-    if profile and profile[1]:
-        salt, expected_hash = profile[1].split(":")
-        submitted_hash = _derive_password_hash(password, bytes.fromhex(salt))
-        if hmac.compare_digest(submitted_hash, bytes.fromhex(expected_hash)):
-            return profile[0]
+    if profile and profile[1] and _password_matches(password, profile[1]):
+        return profile[0]
     return None
 
 
@@ -93,3 +102,20 @@ def update_profile_name(profile_id, display_name, database_path=DATABASE_PATH):
         connection.execute(
             "UPDATE profiles SET display_name = ? WHERE id = ?", (display_name, profile_id)
         )
+
+
+def change_password(profile_id, current_password, new_password, database_path=DATABASE_PATH):
+    # Leemos el hash de la cuenta activa y comprobamos la contraseña actual.
+    with closing(sqlite3.connect(database_path)) as connection, connection:
+        profile = connection.execute(
+            "SELECT password_hash FROM profiles WHERE id = ?", (profile_id,)
+        ).fetchone()
+        if not profile or not profile[0] or not _password_matches(current_password, profile[0]):
+            return False
+
+        # Guardamos el nuevo hash solo si nadie cambió la contraseña mientras la comprobábamos.
+        result = connection.execute(
+            "UPDATE profiles SET password_hash = ? WHERE id = ? AND password_hash = ?",
+            (_encode_password(new_password), profile_id, profile[0]),
+        )
+        return result.rowcount == 1

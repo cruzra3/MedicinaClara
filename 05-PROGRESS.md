@@ -5,6 +5,8 @@ Se verificaron la API pública y el RSS general. Ambos respondieron HTTP 200.
 La búsqueda de acetaminofén devolvió un resultado en JSON. La API queda
 disponible como fuente para implementar el buscador en una etapa posterior.
 
+--------------------------------------------------
+
 Tarea 1 de 5 — Página principal de MedicinaClara
 Fecha — 22 de noviembre de 2026
 
@@ -17,6 +19,8 @@ el texto introductorio y un botón con la dirección oficial de DailyMed.
 
 Prueba manual realizada según confirmación del usuario. Esta tarea quedó
 guardada en el commit 4b56b9b.
+
+--------------------------------------------------
 
 Tarea 2 de 5 — Persistencia local con SQLite
 Fecha — 22 de noviembre de 2026
@@ -47,6 +51,8 @@ Cómo probarlo
 2. Abre la dirección que aparece junto a Local URL. Debes ver la página principal. Luego detén la app con Ctrl+C.
 3. En la misma carpeta, ejecuta python -m sqlite3 medicinaclara.sqlite3 "PRAGMA table_info(profiles);" y comprueba que aparecen id, display_name y password_hash. Si algo falla, dime el número del paso y qué viste.
 
+--------------------------------------------------
+
 ## Tarea 3 de 5 — Cuentas y perfiles
 
 Fecha — 22 de noviembre de 2026
@@ -76,6 +82,14 @@ Fecha — 22 de noviembre de 2026
   perfiles. Ya estaba vacía y quedaron cero registros en esa verificación.
 - Prueba manual en el navegador aprobada según confirmación del usuario.
 
+### Ajuste posterior — Cambio de contraseña
+
+En **Crear cuenta → Tu perfil**, la cuenta activa puede cambiar su
+contraseña. El formulario verifica la contraseña actual, exige al menos
+ocho caracteres para la nueva y comprueba que coincida con la confirmación.
+AppTest verificó esos tres controles y confirmó que solo cambió la cuenta
+activa. Queda pendiente la prueba manual de este ajuste.
+
 ### Cómo repetir la prueba
 
 1. Desde `MedicinaClara`, ejecuta `source .venv/bin/activate` y luego
@@ -87,3 +101,68 @@ Fecha — 22 de noviembre de 2026
    cambia el nombre a `Luz` y pulsa **Guardar nombre**.
 4. En **Iniciar sesión**, pulsa **Cerrar sesión** y vuelve a entrar.
    Comprueba que **Crear cuenta** muestra el nombre `Luz`.
+
+--------------------------------------------------
+
+## Paso 4 de 5 — Búsqueda de medicamentos en DailyMed
+
+Completado. Pruebas automatizadas y consultas en vivo aprobadas.
+Pruebas manuales en el navegador completadas según confirmación del usuario.
+
+El objetivo es que puedas escribir el nombre de un medicamento en
+MedicinaClara y ver **resultados con enlaces a sus fichas oficiales**.
+
+1. **Añadir el buscador tras iniciar sesión.** Crear un campo **Nombre del
+   medicamento** y un botón **Buscar**. La consulta se hará al pulsar el
+   botón. Si el campo está vacío, la app pedirá un nombre.
+2. **Consultar la API pública de DailyMed.** Usar el nombre ingresado para
+   solicitar resultados en JSON. Si la API tarda demasiado o falla,
+   mostrar un mensaje claro que permita volver a intentar.
+3. **Mostrar los resultados.** Mostrar hasta **25 fichas** por página,
+   con el título publicado por DailyMed y un enlace directo a cada ficha.
+   Si no hay coincidencias, la app pedirá probar otro nombre.
+4. **Verificar y documentar.** Probar con `acetaminophen`, con una consulta
+   sin coincidencias y con un fallo simulado de la API. Registrar los
+   resultados en `05-PROGRESS.md`.
+
+Este paso usa **la API de DailyMed**. El RSS queda fuera del plan y la
+extracción de indicaciones, precauciones y advertencias se reserva para el
+paso 5.
+
+### Plan de pruebas
+
+- Enviar una consulta vacía y comprobar que no se llama a DailyMed.
+- Buscar `acetaminophen` y comprobar títulos, enlaces y el límite de 25 por página.
+- Buscar un nombre sin coincidencias y comprobar el aviso.
+- Simular un fallo de conexión y verificar que se puede volver a buscar.
+
+### Resultados de las pruebas
+
+- AppTest confirmó que una búsqueda vacía no llama a DailyMed, que se
+  muestran hasta 25 fichas, que los enlaces se construyen con el identificador
+  de cada ficha y que los resultados se conservan al volver a ejecutar la app.
+- AppTest simuló una caída del servicio y confirmó el aviso y el reintento.
+- La API real devolvió 25 fichas para `acetaminophen` y cero coincidencias
+  para `zzzzmedicinaclara98765`.
+- Se siguió el flujo de acceso solicitado. La app abre en **Iniciar sesión**
+  y selecciona **Buscar medicamentos**, ubicada a la derecha de **Crear
+  cuenta**, tras un acceso válido. AppTest comprobó que un acceso inválido
+  mantiene la pantalla inicial, que el perfil sigue en **Crear cuenta** y
+  que al cerrar sesión se ocultan el buscador y sus resultados.
+- Se añadió un selector de páginas de 25 fichas con numeración continua.
+  Al pulsar el título, la ficha queda marcada con un fondo azul suave y el
+  texto **Ficha seleccionada**. El título también abre la ficha oficial.
+  Encima de la lista aparece **Haz clic en la ficha que te interesa**.
+  AppTest simuló 100 resultados en cuatro páginas y comprobó el
+  salto a la página 4, la numeración hasta 100, la selección al volver a
+  una página y el reintento tras un fallo de conexión.
+- Se reforzó la alineación a la izquierda del número y el título de todas
+  las fichas, incluidas las que ocupan varias líneas.
+
+### Cierre del paso 4
+
+- El buscador quedó validado en el navegador según confirmación del usuario.
+- Se actualizó el README con el flujo de búsqueda y se dejó el plan de
+  cinco pasos en `03-PROJECT.md`.
+- Se separaron los bloques de progreso con líneas de 50 guiones y se
+  registró en `03-PROJECT.md` cómo documentar los cambios futuros.

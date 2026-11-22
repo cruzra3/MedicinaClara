@@ -23,6 +23,9 @@ Estoy aprendiendo a crear aplicaciones con ayuda de ChatGPT y Codex.
 
 ## Antes de empezar cada tarea
 - Resume lo que vas a hacer.
+- Cada vez que el usuario pida avanzar al siguiente paso, copia el plan de
+  trabajo y el plan de pruebas en `05-PROGRESS.md` antes de implementar.
+  Si el plan ya aparece en el registro, actualízalo en la misma sección.
 
 ## Al terminar cada tarea
 - Resume lo realizado.

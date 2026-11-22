@@ -23,11 +23,13 @@ Crear una aplicación web para proveer información sobre medicamentos en lengua
 
 
 ## Plan de desarrollo
-Completar el alcance acordado en un máximo de cinco tareas. No añadas tareas sin consultarme. El primer punto es la primera versión descrita en la siguiente sección.
+Completar el alcance acordado en un máximo de cinco tareas. No añadas tareas sin consultarme.
 
 1. Implementar la primera versión descrita abajo.
 2. Añadir persistencia con SQLite.
-3. Implementar las funcionalidades de la 1 a la 6 de la Descripcion funcional en 5 etapas o tareas.  Analiza la Descripcion funcional y divide los items en 5 etapas de forma logica empezando por una pagina inicial sencilla y añadiendo funcionalidad mas complicada etapa por etapa.
+3. Añadir registro, inicio y cierre de sesión y gestión del perfil.
+4. Buscar medicamentos mediante la API pública de DailyMed después de iniciar sesión y mostrar hasta 25 fichas por página con enlaces oficiales.
+5. Extraer las secciones de la ficha elegida mediante la API y presentarlas en español sencillo con un glosario y preguntas para el farmacéutico.
 
 Este plan agrupa las funcionalidades; no es una autorización para empezar tareas futuras antes de terminar y revisar la anterior. Puede ajustarse por una dependencia técnica, sin exceder el límite ni cambiar los objetivos sin consultarme.
 
@@ -41,3 +43,12 @@ No requiere autenticación ni base de datos real en esta primera versión.
 Construir progresivamente.
 No asumir que Streamlit puede replicar todas las características de Instagram.
 Usar identidad visual original.
+
+## Registro de cambios
+
+Cada cambio de programación debe incluir una nota breve en
+`05-PROGRESS.md` que explique qué se cambió.
+
+Al actualizar `05-PROGRESS.md`, coloca cada nota dentro del bloque del
+paso correspondiente. Separa los bloques con una línea de exactamente
+50 guiones consecutivos, con una línea en blanco antes y otra después.

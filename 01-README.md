@@ -2,8 +2,11 @@
 
 Plantilla para construir aplicaciones progresivamente con ChatGPT, Codex, Python
 y Streamlit. Es una guía práctica de aprendizaje, no un estándar oficial de OpenAI.
-`MedicinaClara` es el proyecto de ejemplo. Su primera versión es una página
-principal en Streamlit con un enlace a DailyMed.
+`MedicinaClara` es el proyecto de ejemplo. Permite crear una cuenta,
+iniciar sesión y buscar medicamentos mediante la API pública de DailyMed.
+Los resultados se muestran en páginas de hasta 25 fichas. Pulsa el título
+de una ficha para abrirla en DailyMed. El avance y las pruebas se registran
+en [05-PROGRESS.md](05-PROGRESS.md).
 
 ## 1. Preparar el proyecto
 
